@@ -1,0 +1,13 @@
+<h2>Search Contact</h2>
+<form method="get">
+  <input type="text" name="q" placeholder="Enter name..." value="{{ query }}">
+  <button type="submit">Search</button>
+</form>
+<ul>
+{% for contact in contacts %}
+  <li>{{ contact.name }} - {{ contact.phone }} - {{ contact.email }}</li>
+{% empty %}
+  <li>No results found.</li>
+{% endfor %}
+</ul>
+<a href="{% url 'contact_list' %}">Back</a>
